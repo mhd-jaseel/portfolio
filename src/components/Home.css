@@ -1,0 +1,215 @@
+.home {
+  padding-top: 2rem;
+  animation: fadeIn 0.8s ease backwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.home-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+
+.home-text {
+  flex: 1.2;
+}
+
+.home-photo {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.profile-img {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 4 / 5;
+  border-radius: 24px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 4px rgba(249, 115, 22, 0.05);
+  animation: float 6s ease-in-out infinite;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-img:hover {
+  border-color: rgba(249, 115, 22, 0.4);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6), 0 0 50px rgba(249, 115, 22, 0.15);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+  color: var(--accent);
+  background: rgba(249, 115, 22, 0.1);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+  padding: 6px 16px;
+  border-radius: 30px;
+  margin-bottom: 2rem;
+  backdrop-filter: blur(5px);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+  color: #fff;
+  letter-spacing: -1px;
+}
+
+h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--accent) 0%, #ff5e62 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}
+
+.stack {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.stack span {
+  color: #fff;
+  font-weight: 500;
+}
+
+.hero-desc {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #b0b0b0;
+  max-width: 550px;
+  margin-bottom: 2.5rem;
+}
+
+.btn-row {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-primary .arrow {
+  margin-left: 6px;
+  transition: transform 0.3s ease;
+  display: inline-block;
+}
+
+.btn-primary:hover .arrow {
+  transform: translateX(4px);
+}
+
+.mern-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+}
+
+.mern-cell {
+  background: rgba(20, 20, 20, 0.8);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.mern-cell:hover {
+  background: rgba(40, 40, 40, 0.9);
+}
+
+.mern-letter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #fff, #999);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 6px;
+  transition: transform 0.3s ease;
+}
+
+.mern-cell:hover .mern-letter {
+  transform: scale(1.1);
+  background: linear-gradient(135deg, var(--accent), #ff9a44);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.mern-word {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .home-content {
+    flex-direction: column-reverse;
+    text-align: center;
+    gap: 3rem;
+  }
+  .hero-desc {
+    margin: 0 auto 2.5rem;
+  }
+  .btn-row {
+    justify-content: center;
+  }
+  .stack {
+    justify-content: center;
+  }
+  .home-photo {
+    width: 70%;
+  }
+}
+
+@media (max-width: 500px) {
+  .mern-bar { grid-template-columns: repeat(2, 1fr); gap: 1px; }
+  .profile-img { width: 90%; }
+}
